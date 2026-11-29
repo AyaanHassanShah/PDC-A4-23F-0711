@@ -51,6 +51,15 @@ def run_plots():
         fig.tight_layout()
         fig.savefig(FIGURES / f"{name}.png", dpi=150)
         plt.close(fig)
+
+    # dashboard: the same four plots in one figure
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    for ax, (_, column, title, ylabel) in zip(axes.flat, PLOTS):
+        draw(ax, rows, column, title, ylabel)
+    fig.suptitle("Parallel performance dashboard: Monte-Carlo pi")
+    fig.tight_layout()
+    fig.savefig(FIGURES / "dashboard.png", dpi=150)
+    plt.close(fig)
     print("Saved plots to figures/")
 
 

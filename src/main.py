@@ -7,6 +7,9 @@ from pathlib import Path
 
 import numpy as np
 
+from metrics import run_metrics
+from plot import run_plots
+
 BATCH = 1_000_000  # points generated at a time, keeps memory use small
 SIZES = [10**6, 10**7, 10**8]
 PROCS = [1, 2, 4, 8]
@@ -70,3 +73,5 @@ def run_benchmark():
 
 if __name__ == "__main__":
     run_benchmark()
+    run_metrics()
+    run_plots()
